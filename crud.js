@@ -89,3 +89,56 @@ document.getElementById('update-btn-{{ product.id }}').addEventListener('click',
     });
 });
 </script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+  const addButton = document.querySelector('#add-multiple-to-cart');
+
+  addButton.addEventListener('click', async function () {
+
+    const items = [];
+
+    document.querySelectorAll('.product-card').forEach((product) => {
+
+      const variantId = product.querySelector('[name="id"]')?.value;
+      const quantity = product.querySelector('[name="quantity"]')?.value || 1;
+
+      if (variantId) {
+        items.push({
+          id: Number(variantId),
+          quantity: Number(quantity)
+        });
+      }
+
+    });
+
+    if (!items.length) return;
+
+    try {
+      const response = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ items: items })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.description || 'Unable to add products');
+      }
+
+      window.location.href = '/cart';
+
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    }
+
+  });
+
+});
+</script>
