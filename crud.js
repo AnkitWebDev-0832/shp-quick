@@ -92,3 +92,48 @@ fetch('/cart/change.js', {
 })
 .then(res => res.json())
 .then(data => console.log(data));
+
+
+// 6. Get Cart Details
+fetch('/cart.js')
+.then(res => res.json())
+.then(cart => {
+  console.log('Items:', cart.items);
+  console.log('Total Quantity:', cart.item_count);
+  console.log('Total Price:', cart.total_price);
+});
+
+// 7. Add Free Gift Automatically
+fetch('/cart/add.js', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    items: [
+      { id: 111111111, quantity: 2 },
+      { id: 222222222, quantity: 1 }
+    ]
+  })
+})
+.then(res => res.json())
+.then(data => console.log(data));
+
+// 8. Increase / Decrease Quantity
+<button id="decrease">-</button>
+<span id="qty">1</span>
+<button id="increase">+</button>
+
+<script>
+let quantity = 1;
+
+document.querySelector('#increase').onclick = () => {
+  quantity++;
+  document.querySelector('#qty').innerText = quantity;
+};
+
+document.querySelector('#decrease').onclick = () => {
+  if (quantity > 1) {
+    quantity--;
+    document.querySelector('#qty').innerText = quantity;
+  }
+};
+</script>
